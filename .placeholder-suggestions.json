@@ -1,0 +1,24 @@
+{
+  "WorkshopsDialog.tsx": {
+    "titel": "z. B. Einführung in den 3D-Druck",
+    "beschreibung": "Worum geht es im Workshop?",
+    "beginn": "Wann beginnt der Workshop?",
+    "ende": "Wann endet der Workshop?",
+    "max_teilnehmer": "z. B. 8",
+    "preis_nichtmitglieder": "z. B. 49"
+  },
+  "AnmeldungenDialog.tsx": {
+    "workshop": "Welcher Workshop?",
+    "vorname": "z. B. Anna",
+    "nachname": "z. B. Müller",
+    "email": "z. B. anna@beispiel.de",
+    "mitgliedsnummer": "z. B. M-1042",
+    "einweisung_datum": "Wann war die Einweisung?"
+  },
+  "MitgliedsantraegeDialog.tsx": {
+    "vorname": "z. B. Anna",
+    "nachname": "z. B. Müller",
+    "email": "z. B. anna@beispiel.de",
+    "herkunft": "Freunde, Internet, Veranstaltung …"
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "pages": [
+    {
+      "slug": "workshops-anmelden",
+      "component": "designed/WorkshopsAnmelden",
+      "title": "Upcoming Workshops – Sign Up",
+      "endpoints": [
+        {
+          "entity": "workshops",
+          "op": "list",
+          "fields": [
+            "foto",
+            "titel",
+            "beschreibung",
+            "beginn",
+            "ende",
+            "max_teilnehmer",
+            "preis_nichtmitglieder",
+            "einweisung_erforderlich"
+          ],
+          "scope": "r.v_beginn > now()",
+          "scope_description": "Beginn nach jetzt"
+        },
+        {
+          "entity": "anmeldungen",
+          "op": "list",
+          "fields": [
+            "workshop"
+          ],
+          "purpose": "availability",
+          "availability_fields": [
+            "workshop"
+          ],
+          "max_records": 500
+        },
+        {
+          "entity": "anmeldungen",
+          "op": "create",
+          "fields": [
+            "workshop",
+            "vorname",
+            "nachname",
+            "email",
+            "ist_mitglied",
+            "mitgliedsnummer",
+            "zahlung_vor_ort",
+            "einweisung_datum"
+          ],
+          "typed": [
+            "vorname",
+            "email",
+            "ist_mitglied",
+            "mitgliedsnummer",
+            "zahlung_vor_ort",
+            "einweisung_datum"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "mitglied-werden",
+      "component": "designed/MitgliedWerden",
+      "title": "Become a Member",
+      "endpoints": [
+        {
+          "entity": "mitgliedsantraege",
+          "op": "create",
+          "fields": [
+            "vorname",
+            "nachname",
+            "email",
+            "interessen",
+            "herkunft",
+            "hausordnung_akzeptiert"
+          ],
+          "typed": [
+            "vorname",
+            "email",
+            "interessen",
+            "herkunft",
+            "hausordnung_akzeptiert"
+          ]
+        }
+      ]
+    }
+  ]
+}

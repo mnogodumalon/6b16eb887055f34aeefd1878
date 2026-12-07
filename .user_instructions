@@ -1,0 +1,13 @@
+We run a volunteer-led makerspace (registered non-profit) with about 150 members. Most of our members do not speak German, so everything public must be in English.
+
+We offer workshops: laser cutting basics, 3D printing, soldering for beginners, woodworking safety, sewing machine intro. Each workshop has a date, start and end time, a short description, a photo, max participants (usually 6 to 10) and a price for non-members. Members attend for free.
+
+We need a public page that lists upcoming workshops as cards with photo, date, free spots and price, and lets people sign up for one. Sign-up asks for full name, email, whether they are a member, and if yes, their member number. Non-members must accept that they pay on site.
+
+Some workshops (laser cutting and woodworking) require that the person has completed the general safety induction. For those workshops the sign-up must ask for the date of their induction, and nobody can sign up without it.
+
+Past workshops should not appear. When a workshop is full, show it as full and do not accept more sign-ups.
+
+There should also be a simple "Become a member" page: name, email, what they want to make (multiple choice: electronics, wood, textiles, 3D printing, other), how they heard about us, and a checkbox that they agree to the house rules.
+
+Staff should see all sign-ups per workshop and new membership requests.

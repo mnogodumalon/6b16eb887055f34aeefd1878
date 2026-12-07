@@ -1,0 +1,26 @@
+{
+  "entities": {
+    "Workshops": {
+      "placeholders_set": 6,
+      "defaults_keys": [
+        "beginn"
+      ],
+      "computed_keys": [
+        "_workshop_dauer_stunden"
+      ],
+      "reason": "Beginn und Ende bilden ein Paar, daher eine Dauer in Stunden als virtuelle Zeile; ein Gesamtpreis lässt sich ohne Preis-Lookup nicht berechnen."
+    },
+    "Anmeldungen": {
+      "placeholders_set": 6,
+      "defaults_keys": [],
+      "computed_keys": [],
+      "reason": "Keine Formel, da nur ein Workshop-Preis per Lookup verfügbar ist, aber keine Menge oder Dauer, und die Zahlung vom Mitgliedsstatus abhängt (Fallunterscheidung)."
+    },
+    "Mitgliedsanträge": {
+      "placeholders_set": 4,
+      "defaults_keys": [],
+      "computed_keys": [],
+      "reason": "Reine Stammdaten eines Antrags ohne numerische Felder, daher keine Formeln; Defaults wären bei Pflichtzustimmung und Freitext unpassend."
+    }
+  }
+}

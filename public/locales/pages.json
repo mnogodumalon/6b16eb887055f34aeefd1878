@@ -1,0 +1,28 @@
+{
+  "pages": {
+    "en": {
+      "+ Anmeldung": "+ Registration",
+      "Aktuell sind keine Workshops geplant — lege den nächsten an.": "No workshops scheduled — create the next one.",
+      "Als Nächstes: {0} — ausgebucht sind {1}.": "Next up: {0} — {1} fully booked.",
+      "Als Nächstes: {0} — noch {1} Plätze frei.": "Next up: {0} — {1} spots still free.",
+      "Anmeldung erfassen": "Record registration",
+      "Ausgebucht": "Fully booked",
+      "Ausgebucht · {0}/{1}": "Fully booked · {0}/{1}",
+      "Belegung": "Occupancy",
+      "Belegung je Workshop": "Occupancy by workshop",
+      "Keine Anmeldungen mehr möglich": "No more registrations possible",
+      "Keine kommenden Workshops": "No upcoming workshops",
+      "Kommende Workshops, offen für Anmeldungen": "Upcoming workshops, open for registration",
+      "Mit freien Plätzen": "With free spots",
+      "Neue Mitgliedsanträge": "New membership applications",
+      "Neuer Workshop": "New workshop",
+      "Noch keine Anträge — der Link „Mitglied werden“ ist öffentlich.": "No applications yet — the \"Become a member\" link is public.",
+      "Noch überall Platz": "Space available everywhere",
+      "Workshop anlegen": "Create workshop",
+      "{0} frei": "{0} free",
+      "{0} von {1} Plätzen vergeben": "{0} of {1} spots taken",
+      "{0}/{1} belegt · {2} frei": "{0}/{1} taken · {2} free"
+    }
+  },
+  "v": 1
+}

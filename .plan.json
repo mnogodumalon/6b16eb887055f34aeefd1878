@@ -1,0 +1,415 @@
+{
+  "version": 1,
+  "language": "de",
+  "understanding": {
+    "summary": "Für die Makerspace-Werkstatt entsteht eine öffentliche, englischsprachige Seite mit den kommenden Workshops als Karten mit Foto, Datum, freien Plätzen und Preis für Nicht-Mitglieder. Besucher melden sich dort mit Name, E-Mail, Mitgliedsstatus und Mitgliedsnummer an; Nicht-Mitglieder bestätigen die Zahlung vor Ort. Bei Workshops mit Sicherheitseinweisung ist das Einweisungsdatum Pflicht. Volle und vergangene Workshops nehmen keine Anmeldungen an. Eine zweite öffentliche Seite „Mitglied werden“ nimmt Anträge mit Interessen und Hausordnung entgegen. Das Team sieht Anmeldungen je Workshop und neue Mitgliedsanträge im Überblick.",
+    "outside_users": [
+      {
+        "who": "Interessenten und Mitglieder",
+        "does": "sehen kommende Workshops und melden sich dafür an"
+      },
+      {
+        "who": "Beitrittsinteressierte",
+        "does": "stellen einen Mitgliedsantrag"
+      }
+    ],
+    "roles": [
+      "Vorstand und Team (Werkstattleitung)",
+      "Workshop-Leitung"
+    ],
+    "main_tasks": [
+      "Kommende Workshops und ihre Belegung prüfen",
+      "Anmeldungen je Workshop ansehen",
+      "Neue Mitgliedsanträge sichten",
+      "Workshops pflegen"
+    ],
+    "platform_roles": [
+      {
+        "persona": "Vorstand und Team (Werkstattleitung)",
+        "role": "administrator",
+        "apps": [
+          "workshops",
+          "anmeldungen",
+          "mitgliedsantraege"
+        ]
+      },
+      {
+        "persona": "Workshop-Leitung",
+        "role": "standard",
+        "apps": [
+          "workshops",
+          "anmeldungen"
+        ]
+      }
+    ],
+    "wish_kind": "plain",
+    "wish_signals": []
+  },
+  "flows": [
+    {
+      "slug": "anmeldung-erfassen",
+      "label": {
+        "de": "Workshop-Anmeldung erfassen",
+        "en": "Register for a workshop"
+      },
+      "description": "Das Team meldet eine Person für einen kommenden Workshop an, etwa bei Anmeldung vor Ort oder per Telefon. Freie Plätze und die Sicherheitseinweisung werden geprüft.",
+      "priority": "must",
+      "writes": [
+        {
+          "entity": "anmeldungen",
+          "op": "create",
+          "when": "always",
+          "fields": {
+            "workshop": "picked",
+            "vorname": "user",
+            "nachname": "user",
+            "email": "user",
+            "ist_mitglied": "user",
+            "mitgliedsnummer": "user",
+            "zahlung_vor_ort": "user",
+            "einweisung_datum": "user"
+          },
+          "multiple": false,
+          "needs": {},
+          "defaults": []
+        }
+      ],
+      "required": [],
+      "brief": "# Flow `anmeldung-erfassen` — Workshop-Anmeldung erfassen\nDas Team meldet eine Person für einen kommenden Workshop an, etwa bei Anmeldung vor Ort oder per Telefon. Freie Plätze und die Sicherheitseinweisung werden geprüft.\n\n## Your hook — import it, never rebuild what it owns\n`import { useAnmeldungErfassenFlow } from '@/lib/journey/flows/AnmeldungErfassen';` — generated from the Schreibliste below. It OWNS the form(s), one record search per picked field (columns and filter from the plan) and the submit plan with every fixed and derived value. You compose: `flow.forms.<entity>` for <Bound>/<Field>, `{...flow.picks.<field>.select} {...flow.pick('<field>')}` (or `flow.pickMany` for a multi pick) for <EntitySelectStep>, `flow.validateStep(n)` in StepNav.onNext, `flow.submit` + `flow.formList` for SummaryStep/SuccessStep, `flow.reset()`; what the hook does not own reads through its door `flow.port` — availability `useOccupancy(flow.port, '<entity>', { resource })`, a count `useRecordCount(flow.port, …)` — never import servicePort next to the hook. Options: `steps` (field → step), `items` (how a hit reads, per pick: workshop), `initial`, `messages`. The hook's docblock in .lane-context.md shows the exact call. Never import servicePort, useStepForm, useJourneySubmit, useRecordSearch or useDashboardData in this page — check-intents refuses a page that uses the hook and any of them.\n\n## Steps (in this order)\n1. Kommenden Workshop mit freien Plätzen wählen\n2. Vorname, Nachname und E-Mail-Adresse erfassen\n3. Angeben, ob die Person Mitglied ist, und Mitgliedsnummer erfassen\n4. Bei Nicht-Mitgliedern die Zahlung vor Ort bestätigen\n5. Bei Workshops mit Sicherheitseinweisung das Einweisungsdatum erfassen\n\n## Schreibliste — the ONLY writes this flow makes (the gate compares your plan steps with this list)\n- creates `anmeldungen`:\n    - `workshop`: from the record the user picks in this flow\n    - `vorname`: the user enters it (bind it through the layer: form.field/…)\n    - `nachname`: the user enters it (bind it through the layer: form.field/…)\n    - `email`: the user enters it (bind it through the layer: form.field/…)\n    - `ist_mitglied`: the user enters it (bind it through the layer: form.field/…)\n    - `mitgliedsnummer`: the user enters it (bind it through the layer: form.field/…)\n    - `zahlung_vor_ort`: the user enters it (bind it through the layer: form.field/…)\n    - `einweisung_datum`: the user enters it (bind it through the layer: form.field/…)\n\n## Reads\n- `workshops` columns titel, beginn, ende, max_teilnehmer, preis_nichtmitglieder, einweisung_erforderlich\n\n## Checks BEFORE the write (block the submit with the message when they fail) — pass them as the hook's `check` option (fresh reads; return the message that refuses, or null): never call useJourneySubmit yourself\n- stock_sufficient (stock=`workshops.max_teilnehmer`) — message: „Dieser Workshop ist ausgebucht.“\n- required_context (field=`anmeldungen.workshop`) — message: „Bitte zuerst einen kommenden Workshop wählen.“\n\n## Success page\n- shows: `anmeldungen.workshop`, `anmeldungen.nachname`\n\n## Never write these — another flow or a tool owns them\n"
+    }
+  ],
+  "public_pages": [
+    {
+      "slug": "workshops-anmelden",
+      "purpose": "Visitors see upcoming workshops as cards with photo, date, free spots and non-member price, pick one and sign up. Free spots are shown per workshop without anyone's data; a full workshop is shown as full and takes no more sign-ups. Past workshops are not listed. Members attend for free, non-members confirm they pay on site. Workshops that require a safety induction ask for the induction date.",
+      "designed": true,
+      "publish": true,
+      "lists": [
+        {
+          "entity": "workshops",
+          "columns": [
+            "foto",
+            "titel",
+            "beschreibung",
+            "beginn",
+            "ende",
+            "max_teilnehmer",
+            "preis_nichtmitglieder",
+            "einweisung_erforderlich"
+          ],
+          "filter": {
+            "mode": "all",
+            "conditions": [
+              {
+                "field": "beginn",
+                "op": "gt",
+                "value": {
+                  "rel": "now"
+                }
+              }
+            ]
+          },
+          "max_records": null
+        }
+      ],
+      "creates": [
+        {
+          "entity": "anmeldungen",
+          "fields": {
+            "workshop": "picked",
+            "vorname": "user",
+            "nachname": "user",
+            "email": "user",
+            "ist_mitglied": "user",
+            "mitgliedsnummer": "user",
+            "zahlung_vor_ort": "user",
+            "einweisung_datum": "user"
+          },
+          "fixed": {},
+          "multiple": false,
+          "show_when": [
+            {
+              "field": "mitgliedsnummer",
+              "when": "ist_mitglied",
+              "values": [
+                "true"
+              ],
+              "op": "in",
+              "unheld": ""
+            },
+            {
+              "field": "zahlung_vor_ort",
+              "when": "ist_mitglied",
+              "values": [
+                "false"
+              ],
+              "op": "in",
+              "unheld": ""
+            },
+            {
+              "field": "einweisung_datum",
+              "when": "workshops.einweisung_erforderlich",
+              "values": [
+                "true"
+              ],
+              "op": "in",
+              "unheld": ""
+            }
+          ],
+          "previews": [],
+          "derived": []
+        }
+      ],
+      "visitor_fields": [],
+      "page_sets": [],
+      "record_key": {},
+      "editable": {},
+      "edit_own": false,
+      "link_param": null,
+      "door_per_record": null,
+      "vote": null,
+      "entry": {
+        "entity": "anmeldungen",
+        "fields": [
+          {
+            "key": "vorname",
+            "required": true
+          },
+          {
+            "key": "nachname",
+            "required": true
+          },
+          {
+            "key": "email",
+            "required": true
+          },
+          {
+            "key": "ist_mitglied",
+            "required": false
+          },
+          {
+            "key": "mitgliedsnummer",
+            "required": false,
+            "when": {
+              "field": "ist_mitglied",
+              "values": [
+                "true"
+              ],
+              "op": "in"
+            }
+          },
+          {
+            "key": "zahlung_vor_ort",
+            "required": false,
+            "when": {
+              "field": "ist_mitglied",
+              "values": [
+                "false"
+              ],
+              "op": "in"
+            }
+          },
+          {
+            "key": "einweisung_datum",
+            "required": false,
+            "when": {
+              "field": "einweisung_erforderlich",
+              "values": [
+                "true"
+              ],
+              "op": "in",
+              "of": "subject"
+            }
+          }
+        ],
+        "linkRef": null,
+        "shownRef": "workshop",
+        "subject": {
+          "entity": "workshops",
+          "parentRef": null,
+          "mode": "all",
+          "conditions": [],
+          "maxRecords": null,
+          "title": "titel",
+          "body": [
+            "beschreibung",
+            "ende",
+            "max_teilnehmer",
+            "preis_nichtmitglieder"
+          ],
+          "scopedByDoor": false
+        },
+        "keyField": null,
+        "deviceFields": [],
+        "entries": null,
+        "reads": {
+          "workshops": [
+            "einweisung_erforderlich",
+            "max_teilnehmer"
+          ]
+        },
+        "unheld": [],
+        "systemFields": [],
+        "multiRef": null,
+        "parent": null,
+        "children": null,
+        "previews": [],
+        "overview": null,
+        "choices": [
+          {
+            "id": "places-workshops-anmelden",
+            "on": {
+              "part": "main",
+              "field": "workshop"
+            },
+            "source": {
+              "kind": "shown"
+            },
+            "taken": {
+              "entity": "anmeldungen",
+              "per": "workshop",
+              "keys": [],
+              "free": null,
+              "skip": null
+            },
+            "max": {
+              "each": null,
+              "stock": {
+                "field": "max_teilnehmer",
+                "mode": "count",
+                "quantity": null,
+                "waitlist": null
+              },
+              "perSend": null
+            }
+          }
+        ]
+      },
+      "brief": "# Public page `workshops-anmelden`\nVisitors see upcoming workshops as cards with photo, date, free spots and non-member price, pick one and sign up. Free spots are shown per workshop without anyone's data; a full workshop is shown as full and takes no more sign-ups. Past workshops are not listed. Members attend for free, non-members confirm they pay on site. Workshops that require a safety induction ask for the induction date.\n\n## Lists (declare exactly these in the surface)\n- `workshops`: columns `foto`, `titel`, `beschreibung`, `beginn`, `ende`, `max_teilnehmer`, `preis_nichtmitglieder`, `einweisung_erforderlich`, filter {\"mode\": \"all\", \"conditions\": [{\"field\": \"beginn\", \"op\": \"gt\", \"value\": {\"rel\": \"now\"}}]}\n\n## Creates (declare exactly these in the surface)\n- `anmeldungen`: visitor fields `workshop`, `vorname`, `nachname`, `email`, `ist_mitglied`, `mitgliedsnummer`, `zahlung_vor_ort`, `einweisung_datum`\n\n## Availability — mechanical, write nothing for it\nA picker (`useRecordSearch`) never offers a record another record already takes (a booked slot) — the layer leaves it out. To SHOW booked periods, call `useOccupancy(port, '<entity>')` and hand `blocked` to AvailabilityRangePicker; the integration gives the page exactly that read (dates or the reference, never who booked). Never declare a list of bookings with names or contacts to work availability out yourself.\n\nPublish: never from here — every page starts as a draft; the owner publishes it under Verwaltung → Öffentliche Seiten after the build (the plan wishes it published)\n"
+    },
+    {
+      "slug": "mitglied-werden",
+      "purpose": "Visitors apply for membership with name, email, what they want to make, how they heard about us and agreement to the house rules.",
+      "designed": true,
+      "publish": true,
+      "lists": [],
+      "creates": [
+        {
+          "entity": "mitgliedsantraege",
+          "fields": {
+            "vorname": "user",
+            "nachname": "user",
+            "email": "user",
+            "interessen": "user",
+            "herkunft": "user",
+            "hausordnung_akzeptiert": "user"
+          },
+          "fixed": {},
+          "multiple": false,
+          "show_when": [],
+          "previews": [],
+          "derived": []
+        }
+      ],
+      "visitor_fields": [],
+      "page_sets": [],
+      "record_key": {},
+      "editable": {},
+      "edit_own": false,
+      "link_param": null,
+      "door_per_record": null,
+      "vote": null,
+      "entry": {
+        "entity": "mitgliedsantraege",
+        "fields": [
+          {
+            "key": "vorname",
+            "required": true
+          },
+          {
+            "key": "nachname",
+            "required": true
+          },
+          {
+            "key": "email",
+            "required": true
+          },
+          {
+            "key": "interessen",
+            "required": true
+          },
+          {
+            "key": "herkunft",
+            "required": false
+          },
+          {
+            "key": "hausordnung_akzeptiert",
+            "required": true
+          }
+        ],
+        "linkRef": null,
+        "shownRef": null,
+        "subject": null,
+        "keyField": null,
+        "deviceFields": [],
+        "entries": null,
+        "reads": {},
+        "unheld": [],
+        "systemFields": [],
+        "multiRef": null,
+        "parent": null,
+        "children": null,
+        "previews": [],
+        "overview": null,
+        "choices": []
+      },
+      "brief": "# Public page `mitglied-werden`\nVisitors apply for membership with name, email, what they want to make, how they heard about us and agreement to the house rules.\n\n## Your hook — import it, never rebuild what it owns\n`import { useMitgliedWerdenPage } from '@/lib/journey/pages/MitgliedWerden';` — loading through the page's door, the forms, the choices, the links between the records of one send, the key and the device code, computed values, the draft, the send and the sent state are GENERATED from this plan. Write ONLY the surface from the blocks (`PublicShell`, one card or `IntentWizardShell` + `WizardStep` + `StepNav`, `Bound`, `ChoiceGroup`, `ChoiceChecks`, `ListEntries`, `SummaryStep`, `SuccessStep`) and the words. Write NO surface fragment: the declaration comes from the plan.\n- `const page = useMitgliedWerdenPage();` — `page.state`: loading · unavailable · missing-link · open · sent\n- `mitgliedsantraege` — `page.forms.mitgliedsantraege`: `<Bound form={…} name=\"…\" />` for `vorname`, `nachname`, `email`, `interessen`, `herkunft`, `hausordnung_akzeptiert`\n- send: `await page.send()` (false = a field is missing, its error stands at the field); after it `page.state === 'sent'`, `page.sent.sent` holds the answers as sent, `page.another()` starts again\n- Never call useStepForm, useJourneySubmit, useLiveList, useRecordSearch, createPublicPort, usePublicPage, never import '@/lib/publicClient', never fetch — check-public refuses them next to the hook.\n"
+    }
+  ],
+  "tools": [
+    {
+      "id": "anmeldung-ohne-einweisung-entfernen",
+      "purpose": "Läuft beim Anlegen einer Anmeldung. Gehört der Workshop zu denen mit erforderlicher Sicherheitseinweisung und ist das Einweisungsdatum leer, wird die Anmeldung gelöscht. Das ist die Absicherung zur Pflichtangabe auf der Seite und im Ablauf."
+    },
+    {
+      "id": "doppelte-anmeldung-entfernen",
+      "purpose": "Läuft beim Anlegen einer Anmeldung. Gibt es für denselben Workshop schon eine frühere Anmeldung mit gleichem Vornamen, Nachnamen und gleicher E-Mail-Adresse, wird die neue gelöscht. Die frühere bleibt erhalten, Angaben werden nie geändert."
+    }
+  ],
+  "covered_by_platform": [
+    {
+      "wish": "Staff sieht alle Anmeldungen je Workshop",
+      "feature": "distribution_view"
+    },
+    {
+      "wish": "Staff sieht neue Mitgliedsanträge",
+      "feature": "list_page"
+    }
+  ],
+  "ownership": {
+    "anmeldungen": {
+      "workshop": "intent:anmeldung-erfassen",
+      "vorname": "intent:anmeldung-erfassen",
+      "nachname": "intent:anmeldung-erfassen",
+      "email": "intent:anmeldung-erfassen",
+      "ist_mitglied": "intent:anmeldung-erfassen",
+      "mitgliedsnummer": "intent:anmeldung-erfassen",
+      "zahlung_vor_ort": "intent:anmeldung-erfassen",
+      "einweisung_datum": "intent:anmeldung-erfassen"
+    }
+  },
+  "dashboard": {
+    "focus": [
+      "Kommende Workshops mit Belegung (Anmeldungen von maximaler Teilnehmerzahl)",
+      "Anmeldungen je Workshop",
+      "Neue Mitgliedsanträge"
+    ],
+    "hints": [
+      "Vergangene Workshops ausblenden",
+      "Volle Workshops hervorheben"
+    ],
+    "views": [],
+    "writes": [],
+    "wishes": []
+  }
+}
